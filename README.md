@@ -11,14 +11,19 @@ Never upload private photos, receipts, or PDFs to sketchy web converters again. 
 - **Flexible Presets:** Convert to JPG, PNG, HEIC, or TIFF; adjust quality (40%–95%); cap max width (`2560px` / `1920px` / `1280px`); compress PDFs (`150 DPI` / `200 DPI` / `Strip Meta Only`)
 - **Zero Uploads, Zero Telemetry, MIT Open Source**
 
+## Compatibility
+- **macOS 13.0 Ventura or later** — Universal Binary (**Apple Silicon & Intel Macs**)
+
 ## Build & Run
 ```bash
 git clone https://github.com/DigiRevLabs/dropclean-macos.git
 cd dropclean-macos
 swift test
-bash scripts/bundle-app.sh 0.1.0
+bash scripts/bundle-app.sh 0.1.1
 open dist/DropClean.app
 ```
+
+> **Gatekeeper note for unsigned GitHub builds:** After moving `DropClean.app` into `/Applications`, run `xattr -cr /Applications/DropClean.app` once.
 
 ## License
 MIT License — Copyright (c) 2026 [DigiRevLabs](https://digirevlabs.com).

@@ -6,7 +6,7 @@ import SwiftUI
 struct DropCleanApp: App {
     @Environment(\.openWindow) private var openWindow
     @AppStorage("dropclean.hasSeenWelcome") private var hasSeenWelcome = false
-    @State private var manager = DropCleanManager()
+    @StateObject private var manager = DropCleanManager()
     @State private var isFloating = true
 
     var body: some Scene {
@@ -20,7 +20,7 @@ struct DropCleanApp: App {
                     )
                 } else {
                     WelcomeView {
-                        withAnimation(.snappy(duration: 0.25)) {
+                        withAnimation(.easeOut(duration: 0.25)) {
                             hasSeenWelcome = true
                         }
                     }

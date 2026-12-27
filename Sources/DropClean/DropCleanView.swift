@@ -4,7 +4,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct DropCleanView: View {
-    @Bindable var manager: DropCleanManager
+    @ObservedObject var manager: DropCleanManager
     let isWindowMode: Bool
     var isFloating: Binding<Bool>? = nil
     var onOpenMainWindow: (() -> Void)? = nil
@@ -62,9 +62,9 @@ struct DropCleanView: View {
         .frame(width: isWindowMode ? 440 : 390, height: isWindowMode ? 570 : 535)
         .background(DropTheme.background)
         .foregroundStyle(DropTheme.textPrimary)
-        .animation(.snappy(duration: 0.18), value: isTargeted)
-        .animation(.snappy(duration: 0.18), value: manager.lastToastMessage)
-        .animation(.snappy(duration: 0.18), value: showAdvanced)
+        .animation(.easeOut(duration: 0.18), value: isTargeted)
+        .animation(.easeOut(duration: 0.18), value: manager.lastToastMessage)
+        .animation(.easeOut(duration: 0.18), value: showAdvanced)
     }
 
     private var headerBar: some View {

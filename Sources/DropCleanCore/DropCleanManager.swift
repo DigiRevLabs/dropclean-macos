@@ -1,17 +1,16 @@
 import AppKit
+import Combine
 import Foundation
-import Observation
 
 @MainActor
-@Observable
-public final class DropCleanManager {
-    public var options: CompressionOptions = CompressionOptions()
-    public private(set) var results: [ProcessedFileResult] = []
-    public private(set) var isProcessing: Bool = false
-    public private(set) var activeFileCount: Int = 0
-    public private(set) var totalBytesSavedAllTime: Int64 = 0
-    public private(set) var totalFilesCleanedAllTime: Int = 0
-    public var lastToastMessage: String? = nil
+public final class DropCleanManager: ObservableObject {
+    @Published public var options: CompressionOptions = CompressionOptions()
+    @Published public private(set) var results: [ProcessedFileResult] = []
+    @Published public private(set) var isProcessing: Bool = false
+    @Published public private(set) var activeFileCount: Int = 0
+    @Published public private(set) var totalBytesSavedAllTime: Int64 = 0
+    @Published public private(set) var totalFilesCleanedAllTime: Int = 0
+    @Published public var lastToastMessage: String? = nil
 
     private static let savedBytesKey = "dropclean.totalBytesSaved"
     private static let filesCleanedKey = "dropclean.totalFilesCleaned"
