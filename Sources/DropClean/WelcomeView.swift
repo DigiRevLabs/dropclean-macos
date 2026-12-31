@@ -5,25 +5,20 @@ struct WelcomeView: View {
 
     var body: some View {
         ZStack {
-            RadialGradient(
-                colors: [DropTheme.emerald.opacity(0.20), Color.clear],
-                center: .top,
-                startRadius: 10,
-                endRadius: 260
-            )
-            .ignoresSafeArea()
-
             VStack(spacing: 18) {
                 ZStack {
-                    Circle()
-                        .fill(DropTheme.emerald.opacity(0.15))
-                        .frame(width: 64, height: 64)
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .fill(DropTheme.surface)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                .stroke(DropTheme.border, lineWidth: 1)
+                        )
+                        .frame(width: 56, height: 56)
                     Image(systemName: "shield.lefthalf.filled.badge.checkmark")
-                        .font(.system(size: 28, weight: .bold))
+                        .font(.system(size: 24, weight: .semibold))
                         .foregroundStyle(DropTheme.emerald)
-                        .shadow(color: DropTheme.emerald.opacity(0.55), radius: 8)
                 }
-                .padding(.top, 6)
+                .padding(.top, 8)
 
                 VStack(spacing: 6) {
                     Text("Welcome to DropClean")
@@ -67,11 +62,10 @@ struct WelcomeView: View {
                             .font(.system(size: 12, weight: .bold))
                     }
                     .frame(maxWidth: .infinity)
-                    .frame(height: 38)
-                    .background(DropTheme.emerald)
-                    .foregroundStyle(Color.black)
-                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                    .shadow(color: DropTheme.emerald.opacity(0.32), radius: 10, y: 3)
+                    .frame(height: 36)
+                    .background(DropTheme.textPrimary)
+                    .foregroundStyle(DropTheme.background)
+                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                 }
                 .buttonStyle(.plain)
                 .keyboardShortcut(.return, modifiers: [])

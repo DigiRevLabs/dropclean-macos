@@ -14,14 +14,6 @@ struct DropCleanView: View {
 
     var body: some View {
         ZStack(alignment: .bottom) {
-            RadialGradient(
-                colors: [DropTheme.emerald.opacity(isTargeted ? 0.28 : 0.14), Color.clear],
-                center: .top,
-                startRadius: 8,
-                endRadius: 240
-            )
-            .ignoresSafeArea()
-
             VStack(spacing: 12) {
                 headerBar
                     .padding(.horizontal, 14)
